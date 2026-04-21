@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{54B36971-B6E0-4172-96A9-88C4F3E85AC3}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="MetotNevton.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Лаб Метод Ньютона Віконний\NevtWin.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Лаб 2 методи\TwoM.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="MetotNevton">
+        <MSBuild Projects="MetotNevton.dproj"/>
+    </Target>
+    <Target Name="MetotNevton:Clean">
+        <MSBuild Projects="MetotNevton.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="MetotNevton:Make">
+        <MSBuild Projects="MetotNevton.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NevtWin">
+        <MSBuild Projects="..\Лаб Метод Ньютона Віконний\NevtWin.dproj"/>
+    </Target>
+    <Target Name="NevtWin:Clean">
+        <MSBuild Projects="..\Лаб Метод Ньютона Віконний\NevtWin.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NevtWin:Make">
+        <MSBuild Projects="..\Лаб Метод Ньютона Віконний\NevtWin.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="TwoM">
+        <MSBuild Projects="..\Лаб 2 методи\TwoM.dproj"/>
+    </Target>
+    <Target Name="TwoM:Clean">
+        <MSBuild Projects="..\Лаб 2 методи\TwoM.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="TwoM:Make">
+        <MSBuild Projects="..\Лаб 2 методи\TwoM.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="MetotNevton;NevtWin;TwoM"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="MetotNevton:Clean;NevtWin:Clean;TwoM:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="MetotNevton:Make;NevtWin:Make;TwoM:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

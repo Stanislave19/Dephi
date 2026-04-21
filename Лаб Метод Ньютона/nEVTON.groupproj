@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{5E8B0FF6-4296-4DE4-BC18-846EE37F0C86}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="MetotNevton.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Лаб Розв'язання не лінійних рівннянь\Lab3.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="MetotNevton">
+        <MSBuild Projects="MetotNevton.dproj"/>
+    </Target>
+    <Target Name="MetotNevton:Clean">
+        <MSBuild Projects="MetotNevton.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="MetotNevton:Make">
+        <MSBuild Projects="MetotNevton.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Lab3">
+        <MSBuild Projects="..\Лаб Розв'язання не лінійних рівннянь\Lab3.dproj"/>
+    </Target>
+    <Target Name="Lab3:Clean">
+        <MSBuild Projects="..\Лаб Розв'язання не лінійних рівннянь\Lab3.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Lab3:Make">
+        <MSBuild Projects="..\Лаб Розв'язання не лінійних рівннянь\Lab3.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="MetotNevton;Lab3"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="MetotNevton:Clean;Lab3:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="MetotNevton:Make;Lab3:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

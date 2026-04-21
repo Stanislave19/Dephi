@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{0843C23A-BFFD-4C65-AA07-E5CFC6FFB22B}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="NevtWin.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Лаб Розв'язання рівнянь Віконний варінат\Lab3_W.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="NevtWin">
+        <MSBuild Projects="NevtWin.dproj"/>
+    </Target>
+    <Target Name="NevtWin:Clean">
+        <MSBuild Projects="NevtWin.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NevtWin:Make">
+        <MSBuild Projects="NevtWin.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Lab3_W">
+        <MSBuild Projects="..\Лаб Розв'язання рівнянь Віконний варінат\Lab3_W.dproj"/>
+    </Target>
+    <Target Name="Lab3_W:Clean">
+        <MSBuild Projects="..\Лаб Розв'язання рівнянь Віконний варінат\Lab3_W.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Lab3_W:Make">
+        <MSBuild Projects="..\Лаб Розв'язання рівнянь Віконний варінат\Lab3_W.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="NevtWin;Lab3_W"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="NevtWin:Clean;Lab3_W:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="NevtWin:Make;Lab3_W:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

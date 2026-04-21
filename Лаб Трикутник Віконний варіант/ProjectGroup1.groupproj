@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{82DAB57A-6961-4326-9E45-3E44044B5B1C}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="Lab_Win.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Lab2_Win.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="Lab_Win">
+        <MSBuild Projects="Lab_Win.dproj"/>
+    </Target>
+    <Target Name="Lab_Win:Clean">
+        <MSBuild Projects="Lab_Win.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Lab_Win:Make">
+        <MSBuild Projects="Lab_Win.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Lab2_Win">
+        <MSBuild Projects="Lab2_Win.dproj"/>
+    </Target>
+    <Target Name="Lab2_Win:Clean">
+        <MSBuild Projects="Lab2_Win.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Lab2_Win:Make">
+        <MSBuild Projects="Lab2_Win.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="Lab_Win;Lab2_Win"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="Lab_Win:Clean;Lab2_Win:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="Lab_Win:Make;Lab2_Win:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

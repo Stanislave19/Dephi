@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{3E5325C3-37D5-4A7A-A884-E6F58BE5150D}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="Project1.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="MetotNevton.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Лаб Розв'язання не лінійних рівннянь\Lab3.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="Project1">
+        <MSBuild Projects="Project1.dproj"/>
+    </Target>
+    <Target Name="Project1:Clean">
+        <MSBuild Projects="Project1.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Project1:Make">
+        <MSBuild Projects="Project1.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="MetotNevton">
+        <MSBuild Projects="MetotNevton.dproj"/>
+    </Target>
+    <Target Name="MetotNevton:Clean">
+        <MSBuild Projects="MetotNevton.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="MetotNevton:Make">
+        <MSBuild Projects="MetotNevton.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Lab3">
+        <MSBuild Projects="..\Лаб Розв'язання не лінійних рівннянь\Lab3.dproj"/>
+    </Target>
+    <Target Name="Lab3:Clean">
+        <MSBuild Projects="..\Лаб Розв'язання не лінійних рівннянь\Lab3.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Lab3:Make">
+        <MSBuild Projects="..\Лаб Розв'язання не лінійних рівннянь\Lab3.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="Project1;MetotNevton;Lab3"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="Project1:Clean;MetotNevton:Clean;Lab3:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="Project1:Make;MetotNevton:Make;Lab3:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

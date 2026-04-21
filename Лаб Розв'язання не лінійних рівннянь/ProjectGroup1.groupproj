@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{EB63919E-AD7E-41EE-9446-3A8E44162DC4}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="Lab3.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\..\Лаб Розв'язання рівнянь Віконний варінат\Lab3_W.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\..\Нова папка\Project1.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="Lab3">
+        <MSBuild Projects="Lab3.dproj"/>
+    </Target>
+    <Target Name="Lab3:Clean">
+        <MSBuild Projects="Lab3.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Lab3:Make">
+        <MSBuild Projects="Lab3.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Lab3_W">
+        <MSBuild Projects="..\..\Лаб Розв'язання рівнянь Віконний варінат\Lab3_W.dproj"/>
+    </Target>
+    <Target Name="Lab3_W:Clean">
+        <MSBuild Projects="..\..\Лаб Розв'язання рівнянь Віконний варінат\Lab3_W.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Lab3_W:Make">
+        <MSBuild Projects="..\..\Лаб Розв'язання рівнянь Віконний варінат\Lab3_W.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Project1">
+        <MSBuild Projects="..\..\Нова папка\Project1.dproj"/>
+    </Target>
+    <Target Name="Project1:Clean">
+        <MSBuild Projects="..\..\Нова папка\Project1.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Project1:Make">
+        <MSBuild Projects="..\..\Нова папка\Project1.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="Lab3;Lab3_W;Project1"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="Lab3:Clean;Lab3_W:Clean;Project1:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="Lab3:Make;Lab3_W:Make;Project1:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

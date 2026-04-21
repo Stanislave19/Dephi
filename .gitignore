@@ -1,0 +1,11 @@
+*.dcu
+*.exe
+*.dproj.local
+*.identcache
+*.local
+*.stat
+*.rsm
+*.map
+__history/
+Win32/
+Win64/
